@@ -15,7 +15,7 @@ Rails.application.routes.draw do
   resources :users, only: %i[new create show]
   resource :session, only: %i[new create destroy]
 
-  resources :courses, only: %i[index show]
+  resources :courses, only: %i[index show new create]
   resources :professors, only: %i[index show]
   resources :schedules, only: %i[show]
   resources :schedule_items, only: %i[create destroy]

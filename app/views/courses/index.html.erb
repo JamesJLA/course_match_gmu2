@@ -28,6 +28,16 @@
     </div>
   <% end %>
 
+  <div class="panel-callout">
+    <% if logged_in? %>
+      <p class="muted">Can't find your course? Add it to the catalog.</p>
+      <%= link_to "Add a course", new_course_path, class: "ghost" %>
+    <% else %>
+      <p class="muted">Sign in to add missing courses to the catalog.</p>
+      <%= link_to "Sign in", new_session_path, class: "ghost" %>
+    <% end %>
+  </div>
+
   <div class="list">
     <% @courses.each do |course| %>
       <div class="list-item">

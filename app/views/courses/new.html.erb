@@ -1,0 +1,58 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h1>Add a course</h1>
+      <p class="muted">Add a GMU course that isn't in the catalog yet.</p>
+    </div>
+    <div class="badge">Course request</div>
+  </div>
+
+  <%= form_with model: @course, url: courses_path, class: "form" do |form| %>
+    <% if @course.errors.any? %>
+      <div class="alert">
+        <strong>We couldn't save this course.</strong>
+        <ul>
+          <% @course.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :code, "Course code" %>
+      <%= form.text_field :code, placeholder: "CS 471", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :title, "Course title" %>
+      <%= form.text_field :title, placeholder: "Operating Systems", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :description, "Course description" %>
+      <%= form.text_area :description, rows: 4, placeholder: "Short description for students." %>
+    </div>
+
+    <div class="field">
+      <%= form.label :professor_id, "Select an existing professor" %>
+      <%= form.collection_select :professor_id, @professors, :id, :name, prompt: "Choose a professor" %>
+      <p class="muted">If you don't see them, add a new professor below.</p>
+    </div>
+
+    <div class="field">
+      <%= form.label :new_professor_name, "New professor name" %>
+      <%= form.text_field :new_professor_name, placeholder: "Dr. First Last", value: @new_professor_name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :new_professor_department, "New professor department" %>
+      <%= form.text_field :new_professor_department, placeholder: "Computer Science", value: @new_professor_department %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Add course", class: "cta" %>
+      <%= link_to "Cancel", courses_path, class: "ghost" %>
+    </div>
+  <% end %>
+</section>
