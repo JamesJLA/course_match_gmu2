@@ -7,7 +7,7 @@
     <div class="badge">Course profile</div>
   </div>
 
-  <p><%= @course.description %></p>
+  <p><%= @course.description.presence || "No description yet. Be the first to add one." %></p>
 </section>
 
 <section class="panel">
@@ -28,16 +28,20 @@
     <p class="muted">Sign in to leave a rating and course experience.</p>
   <% end %>
 
-  <div class="list">
-    <% @course_reviews.each do |review| %>
-      <div class="list-item">
-        <div>
-          <strong><%= review.user.display_name %></strong>
-          <span class="muted"><%= review.created_at.strftime("%b %d, %Y") %></span>
-          <p><%= review.comment %></p>
+  <% if @course_reviews.any? %>
+    <div class="list">
+      <% @course_reviews.each do |review| %>
+        <div class="list-item">
+          <div>
+            <strong><%= review.user.display_name %></strong>
+            <span class="muted"><%= review.created_at.strftime("%b %d, %Y") %></span>
+            <p><%= review.comment %></p>
+          </div>
+          <span class="rating"><%= "★" * review.rating %></span>
         </div>
-        <span class="rating"><%= "★" * review.rating %></span>
-      </div>
-    <% end %>
-  </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="muted">No reviews yet. Share the first take.</p>
+  <% end %>
 </section>

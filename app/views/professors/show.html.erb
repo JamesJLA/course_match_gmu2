@@ -2,19 +2,25 @@
   <div class="panel-header">
     <div>
       <h1><%= @professor.name %></h1>
-      <p class="muted">Courses taught</p>
+      <p class="muted">
+        <%= @professor.department.presence || "Department not listed" %>
+      </p>
     </div>
     <div class="badge">Professor</div>
   </div>
 
-  <div class="list">
-    <% @professor.courses.each do |course| %>
-      <div class="list-item">
-        <div>
-          <strong><%= link_to course.code, course_path(course) %></strong>
-          <span><%= course.title %></span>
+  <% if @professor.courses.any? %>
+    <div class="list">
+      <% @professor.courses.each do |course| %>
+        <div class="list-item">
+          <div>
+            <strong><%= link_to course.code, course_path(course) %></strong>
+            <span><%= course.title %></span>
+          </div>
         </div>
-      </div>
-    <% end %>
-  </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="muted">No courses listed for this professor yet.</p>
+  <% end %>
 </section>

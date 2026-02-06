@@ -2,14 +2,18 @@
   <h1>Professors</h1>
   <p class="muted">Find instructors and the courses they teach.</p>
 
-  <div class="list">
-    <% @professors.each do |professor| %>
-      <div class="list-item">
-        <div>
-          <strong><%= link_to professor.name, professor_path(professor) %></strong>
+  <% if @professors.any? %>
+    <div class="list">
+      <% @professors.each do |professor| %>
+        <div class="list-item">
+          <div>
+            <strong><%= link_to professor.name, professor_path(professor) %></strong>
+          </div>
+          <span class="muted"><%= pluralize(professor.courses.count, "course") %></span>
         </div>
-        <span class="muted"><%= pluralize(professor.courses.count, "course") %></span>
-      </div>
-    <% end %>
-  </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="muted">No professors in the catalog yet.</p>
+  <% end %>
 </section>
