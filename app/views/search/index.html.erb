@@ -1,0 +1,66 @@
+<section class="panel">
+  <h1>Search GMU</h1>
+  <p class="muted">Find friends, professors, or courses.</p>
+
+  <%= form_with url: search_path, method: :get, class: "form", local: true do |form| %>
+    <div class="field">
+      <%= form.label :q, "Search term" %>
+      <%= form.search_field :q, value: @query, placeholder: "e.g. CS 112, Mason, Patel" %>
+    </div>
+    <%= form.submit "Search", class: "cta" %>
+  <% end %>
+</section>
+
+<% if @query.present? %>
+  <section class="panel">
+    <h2>Students</h2>
+    <% if @users&.any? %>
+      <div class="list">
+        <% @users.each do |user| %>
+          <div class="list-item">
+            <div>
+              <strong><%= link_to user.display_name, user_path(user) %></strong>
+              <span class="muted"><%= user.email %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="muted">No students matched.</p>
+    <% end %>
+  </section>
+
+  <section class="panel">
+    <h2>Professors</h2>
+    <% if @professors&.any? %>
+      <div class="list">
+        <% @professors.each do |professor| %>
+          <div class="list-item">
+            <strong><%= link_to professor.name, professor_path(professor) %></strong>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="muted">No professors matched.</p>
+    <% end %>
+  </section>
+
+  <section class="panel">
+    <h2>Courses</h2>
+    <% if @courses&.any? %>
+      <div class="list">
+        <% @courses.each do |course| %>
+          <div class="list-item">
+            <div>
+              <strong><%= link_to course.code, course_path(course) %></strong>
+              <span><%= course.title %></span>
+            </div>
+            <span class="muted"><%= course.professor.name %></span>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="muted">No courses matched.</p>
+    <% end %>
+  </section>
+<% end %>

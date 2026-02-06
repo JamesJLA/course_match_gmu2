@@ -1,0 +1,24 @@
+<section class="panel">
+  <h1>Create your account</h1>
+  <p class="muted">Use your GMU email to connect with classmates.</p>
+
+  <%= form_with model: @user, class: "form" do |form| %>
+    <div class="field">
+      <%= form.label :name, "Full name" %>
+      <%= form.text_field :name, required: true, autofocus: true %>
+    </div>
+    <div class="field">
+      <%= form.label :email, "Email" %>
+      <%= form.email_field :email, required: true %>
+    </div>
+    <div class="field">
+      <%= form.label :password, "Password" %>
+      <%= form.password_field :password, required: true %>
+    </div>
+    <div class="field">
+      <%= form.label :password_confirmation, "Confirm password" %>
+      <%= form.password_field :password_confirmation, required: true %>
+    </div>
+    <%= form.submit "Create account", class: "cta" %>
+  <% end %>
+</section>

@@ -1,0 +1,51 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>Match schedules with friends, not spreadsheets.</h1>
+    <p>
+      Course Match GMU helps you compare schedules, share course experiences, and keep
+      your current course list in one place.
+    </p>
+    <div class="hero-actions">
+      <%= link_to "Create your schedule", new_user_path, class: "cta" %>
+      <%= link_to "Search courses", search_path, class: "ghost" %>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>Start in minutes</h3>
+    <ol>
+      <li>Create your account.</li>
+      <li>Add your current courses.</li>
+      <li>Rate courses and schedules you know.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card-grid">
+  <div class="card">
+    <h2>Compare schedules</h2>
+    <p>See overlaps with friends and rate the overall flow of their term.</p>
+  </div>
+  <div class="card">
+    <h2>Course insights</h2>
+    <p>Share how a course felt in real time. Leave ratings and notes.</p>
+  </div>
+  <div class="card">
+    <h2>GMU search</h2>
+    <p>Find students, professors, and courses from a single search bar.</p>
+  </div>
+</section>
+
+<section class="featured">
+  <h2>Featured courses</h2>
+  <div class="list">
+    <% @featured_courses.each do |course| %>
+      <div class="list-item">
+        <div>
+          <strong><%= link_to course.code, course_path(course) %></strong>
+          <span><%= course.title %></span>
+        </div>
+        <span class="muted"><%= course.professor.name %></span>
+      </div>
+    <% end %>
+  </div>
+</section>

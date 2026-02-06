@@ -1,0 +1,43 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h1><%= @course.display_name %></h1>
+      <p class="muted">Professor: <%= link_to @course.professor.name, professor_path(@course.professor) %></p>
+    </div>
+    <div class="badge">Course profile</div>
+  </div>
+
+  <p><%= @course.description %></p>
+</section>
+
+<section class="panel">
+  <h2>Student course reviews</h2>
+  <% if logged_in? %>
+    <%= form_with model: @course_review, url: course_reviews_path(course_id: @course.id), class: "form" do |form| %>
+      <div class="field">
+        <%= form.label :rating, "Rating (1-5)" %>
+        <%= form.number_field :rating, in: 1..5, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :comment, "Comment" %>
+        <%= form.text_area :comment, rows: 4, required: true %>
+      </div>
+      <%= form.submit "Post review", class: "cta" %>
+    <% end %>
+  <% else %>
+    <p class="muted">Sign in to leave a rating and course experience.</p>
+  <% end %>
+
+  <div class="list">
+    <% @course_reviews.each do |review| %>
+      <div class="list-item">
+        <div>
+          <strong><%= review.user.display_name %></strong>
+          <span class="muted"><%= review.created_at.strftime("%b %d, %Y") %></span>
+          <p><%= review.comment %></p>
+        </div>
+        <span class="rating"><%= "★" * review.rating %></span>
+      </div>
+    <% end %>
+  </div>
+</section>

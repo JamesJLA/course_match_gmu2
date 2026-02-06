@@ -1,0 +1,49 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h1><%= @user.display_name %></h1>
+      <p class="muted"><%= @user.email %></p>
+    </div>
+    <div class="badge">Schedule owner</div>
+  </div>
+
+  <div class="panel-body">
+    <h2>Current schedule</h2>
+    <% if @schedule.courses.any? %>
+      <div class="list">
+        <% @schedule.courses.each do |course| %>
+          <div class="list-item">
+            <div>
+              <strong><%= link_to course.code, course_path(course) %></strong>
+              <span><%= course.title %></span>
+            </div>
+            <span class="muted"><%= course.professor.name %></span>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="muted">No courses added yet.</p>
+    <% end %>
+    <%= link_to "View full schedule", schedule_path(@schedule), class: "ghost" %>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Schedule reviews</h2>
+  <% if @schedule_reviews.any? %>
+    <div class="list">
+      <% @schedule_reviews.each do |review| %>
+        <div class="list-item">
+          <div>
+            <strong><%= review.user.display_name %></strong>
+            <span class="muted"><%= review.created_at.strftime("%b %d, %Y") %></span>
+            <p><%= review.comment %></p>
+          </div>
+          <span class="rating"><%= "★" * review.rating %></span>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="muted">No one has reviewed this schedule yet.</p>
+  <% end %>
+</section>

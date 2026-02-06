@@ -1,0 +1,78 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h1><%= @schedule.title %></h1>
+      <p class="muted">Owner: <%= link_to @schedule.user.display_name, user_path(@schedule.user) %></p>
+    </div>
+    <% if @can_edit %>
+      <div class="badge">Your schedule</div>
+    <% end %>
+  </div>
+
+  <div class="panel-body">
+    <h2>Current courses</h2>
+    <% if @schedule.courses.any? %>
+      <div class="list">
+        <% @schedule.schedule_items.includes(:course).each do |item| %>
+          <div class="list-item">
+            <div>
+              <strong><%= link_to item.course.code, course_path(item.course) %></strong>
+              <span><%= item.course.title %></span>
+            </div>
+            <span class="muted"><%= item.course.professor.name %></span>
+            <% if @can_edit %>
+              <%= button_to "Remove", schedule_item_path(item), method: :delete, class: "ghost" %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="muted">No courses added yet.</p>
+    <% end %>
+  </div>
+</section>
+
+<% if @can_edit %>
+  <section class="panel">
+    <h2>Add a course</h2>
+    <%= form_with model: ScheduleItem.new, url: schedule_items_path, class: "form" do |form| %>
+      <div class="field">
+        <%= form.label :course_id, "Course" %>
+        <%= form.collection_select :course_id, @course_options, :id, :display_name, prompt: "Select a course" %>
+      </div>
+      <%= form.submit "Add course", class: "cta" %>
+    <% end %>
+  </section>
+<% end %>
+
+<section class="panel">
+  <h2>Schedule reviews</h2>
+  <% if logged_in? %>
+    <%= form_with model: @schedule_review, url: schedule_reviews_path(schedule_id: @schedule.id), class: "form" do |form| %>
+      <div class="field">
+        <%= form.label :rating, "Rating (1-5)" %>
+        <%= form.number_field :rating, in: 1..5, required: true %>
+      </div>
+      <div class="field">
+        <%= form.label :comment, "Comment" %>
+        <%= form.text_area :comment, rows: 4, required: true %>
+      </div>
+      <%= form.submit "Post schedule review", class: "cta" %>
+    <% end %>
+  <% else %>
+    <p class="muted">Sign in to rate this schedule.</p>
+  <% end %>
+
+  <div class="list">
+    <% @schedule_reviews.each do |review| %>
+      <div class="list-item">
+        <div>
+          <strong><%= review.user.display_name %></strong>
+          <span class="muted"><%= review.created_at.strftime("%b %d, %Y") %></span>
+          <p><%= review.comment %></p>
+        </div>
+        <span class="rating"><%= "★" * review.rating %></span>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h1>Courses</h1>
+      <p class="muted">Browse the GMU catalog and read student feedback.</p>
+    </div>
+    <div class="muted">
+      <% if @total.positive? %>
+        <% start_count = ((@page - 1) * CoursesController::PER_PAGE) + 1 %>
+        <% end_count = [@page * CoursesController::PER_PAGE, @total].min %>
+        Showing <%= start_count %>-<%= end_count %> of <%= @total %>
+      <% else %>
+        No courses found
+      <% end %>
+    </div>
+  </div>
+
+  <%= form_with url: courses_path, method: :get, local: true, class: "form-inline" do |form| %>
+    <div class="field">
+      <%= form.label :q, "Search courses", class: "muted" %>
+      <%= form.search_field :q, value: @query, placeholder: "Code, title, or department" %>
+    </div>
+    <div class="form-actions">
+      <%= form.submit "Filter", class: "cta" %>
+      <% if @query.present? %>
+        <%= link_to "Clear", courses_path, class: "ghost" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="list">
+    <% @courses.each do |course| %>
+      <div class="list-item">
+        <div>
+          <strong><%= link_to course.code, course_path(course) %></strong>
+          <span><%= course.title %></span>
+        </div>
+        <span class="muted"><%= course.professor.name %></span>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @pages > 1 %>
+    <div class="pagination">
+      <% if @page > 1 %>
+        <%= link_to "Prev", courses_path(q: @query, page: @page - 1), class: "ghost" %>
+      <% end %>
+      <span class="muted">Page <%= @page %> of <%= @pages %></span>
+      <% if @page < @pages %>
+        <%= link_to "Next", courses_path(q: @query, page: @page + 1), class: "ghost" %>
+      <% end %>
+    </div>
+  <% end %>
+</section>

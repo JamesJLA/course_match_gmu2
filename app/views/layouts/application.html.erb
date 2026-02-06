@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Course Match Gmu" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Course Match Gmu">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="brand">
+          <%= link_to "Course Match GMU", root_path, class: "brand-name" %>
+          <span class="brand-tag">Find overlaps. Rate experiences. Build smarter schedules.</span>
+        </div>
+        <nav class="nav">
+          <%= link_to "Courses", courses_path %>
+          <%= link_to "Professors", professors_path %>
+          <%= link_to "Search", search_path %>
+          <% if logged_in? %>
+            <%= link_to "My Schedule", schedule_path(current_user.schedule) %>
+            <%= link_to "Profile", user_path(current_user) %>
+            <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Sign in", new_session_path %>
+            <%= link_to "Sign up", new_user_path, class: "cta" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <% flash.each do |type, message| %>
+        <div class="flash <%= type %>"><%= message %></div>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>Built for George Mason University students. Go Patriots.</span>
+      </div>
+    </footer>
+  </body>
+</html>

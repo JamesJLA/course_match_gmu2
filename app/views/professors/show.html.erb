@@ -1,0 +1,20 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h1><%= @professor.name %></h1>
+      <p class="muted">Courses taught</p>
+    </div>
+    <div class="badge">Professor</div>
+  </div>
+
+  <div class="list">
+    <% @professor.courses.each do |course| %>
+      <div class="list-item">
+        <div>
+          <strong><%= link_to course.code, course_path(course) %></strong>
+          <span><%= course.title %></span>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
