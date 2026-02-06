@@ -1,27 +1,8 @@
-# README
+# Course Match GMU
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Course Match GMU helps GMU students browse courses, explore professors, build schedules, and review classes.
 
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Live site: https://course-match-gmu2.onrender.com/
 
 ## Render deployment notes
 
